@@ -2150,7 +2150,7 @@ _Thank you for using EduMatch!_ 🙏`;
  </div></div>
 <script id="digicafe-template-promo-script">
 function closeDigiCafeTemplatePromo(){const el=document.getElementById('digicafe-template-promo');if(el)el.classList.remove('open');try{sessionStorage.setItem('dctp-dismissed','1')}catch(e){}}
-(function(){function launch(){let dismissed=false;try{dismissed=sessionStorage.getItem('dctp-dismissed')==='1'}catch(e){}if(!dismissed){setTimeout(()=>document.getElementById('digicafe-template-promo')?.classList.add('open'),900)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch);else launch();})();
+(function(){function launch(){let dismissed=false;try{dismissed=sessionStorage.getItem('dctp-dismissed')==='1'}catch(e){}if(dismissed)return;const showWhenFree=()=>{let oldOpen=false;try{oldOpen=!!document.querySelector('.greeting-backdrop.is-visible')}catch(e){}if(oldOpen){setTimeout(showWhenFree,700);return}document.getElementById('digicafe-template-promo')?.classList.add('open')};setTimeout(showWhenFree,1200)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch);else launch();})();
 </script>
 </body>
 </html>
