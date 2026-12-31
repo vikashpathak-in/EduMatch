@@ -635,6 +635,61 @@
 
 </head>
 <body>
+<!-- New Year 2027 countdown and site-specific greeting -->
+<style>
+#ny27-countdown{position:relative;z-index:10000;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#5b4b9a;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center}
+#ny27-countdown strong{font-weight:850;letter-spacing:.02em}
+#ny27-countdown .ny27-clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+#ny27-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,18,28,.68)}
+#ny27-overlay.ny27-open{display:flex}
+#ny27-card{position:relative;width:min(480px,100%);padding:30px 24px;border-radius:22px;background:#fff;color:#182536;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.28);font-family:system-ui,sans-serif}
+#ny27-card .ny27-kicker{margin:0 0 8px;color:#5b4b9a;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+#ny27-card h2{margin:0 0 10px;font-size:clamp(30px,7vw,42px);line-height:1.1}
+#ny27-card p{margin:0 auto 18px;max-width:390px;line-height:1.65;color:#465365}
+#ny27-card .ny27-tag{font-weight:700;color:#5b4b9a}
+#ny27-close{border:0;border-radius:999px;padding:11px 22px;background:#5b4b9a;color:#fff;font-weight:750;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){#ny27-card{animation:ny27-pop .35s ease-out}@keyframes ny27-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}}
+</style>
+<div id="ny27-countdown" role="status" aria-live="polite">
+ <strong>🎉 Happy New Year 2027</strong>
+ <span id="ny27-message">New Year countdown</span>
+ <span class="ny27-clock" id="ny27-clock">Loading…</span>
+</div>
+<div id="ny27-overlay" role="dialog" aria-modal="true" aria-labelledby="ny27-title">
+ <div id="ny27-card">
+  <p class="ny27-kicker">EduMatch wishes you</p>
+  <h2 id="ny27-title">Happy New Year 2027! 🎉</h2>
+  <p class="ny27-tag">A new year of learning, confidence and progress.</p>
+  <p>Wishing every learner, parent and tutor a year of curiosity, steady progress and meaningful achievements.</p>
+  <button id="ny27-close" type="button">Thank you</button>
+ </div>
+</div>
+<script>
+(function(){
+ const target=Date.parse('2027-01-01T00:00:00+05:30');
+ const popupStart=Date.parse('2027-01-01T08:00:00+05:30');
+ const popupEnd=Date.parse('2027-01-02T00:00:00+05:30');
+ const clock=document.getElementById('ny27-clock'),message=document.getElementById('ny27-message'),overlay=document.getElementById('ny27-overlay'),close=document.getElementById('ny27-close');
+ if(!clock||!message||!overlay||!close)return;
+ const storageKey='ny27_popup_seen_edumatch_20270101';
+ function tick(){
+  const now=Date.now(),diff=target-now;
+  if(diff>0){
+   const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
+   message.textContent='The new year begins in';
+   clock.textContent=d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';
+  }else{message.textContent='Wishing you a bright and successful year!';clock.textContent='2027 is here ✨';}
+  if(now>=popupStart&&now<popupEnd){let seen=false;try{seen=localStorage.getItem(storageKey)==='1'}catch(e){}if(!seen)overlay.classList.add('ny27-open');}
+ }
+ function dismiss(){overlay.classList.remove('ny27-open');try{localStorage.setItem(storageKey,'1')}catch(e){}}
+ close.addEventListener('click',dismiss);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('ny27-open'))dismiss()});
+ tick();setInterval(tick,1000);
+})();
+</script>
+
+
 <!-- ADMIN PANEL (click logo 5 times to open) -->
 <div id="admin-panel" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:600;overflow-y:auto;padding:40px 20px;">
   <div style="background:#1a1a2e;border-radius:24px;max-width:600px;margin:0 auto;padding:40px;color:#fff;position:relative;">
@@ -764,58 +819,4 @@
 <section aria-label="Latest practical guide" style="max-width:1000px;margin:24px auto;padding:18px 22px;border:1px solid #d7e2ec;border-radius:14px;background:#fff;color:#203040"><p style="font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:#35617e">Latest article · 18 December 2026 · Study Skills</p><h2 style="font-size:1.35rem;line-height:1.3;margin:0 0 8px">Help a Student Start Homework: A Calm 10-Minute First-Step Routine</h2><p style="margin:0 0 12px">A manageable way to begin homework and identify the next learning action.</p><a style="font-weight:700;color:#155da0" href="./homework-starting-routine-10-minute-first-step-2026-12-18.html">Read the practical guide →</a><p style="margin:10px 0 0;font-size:.9rem;color:#526578">Editorial promise: practical, accurate guidance with clear steps and honest limitations.</p></section>
 <section aria-label="Latest practical article" style="max-width:1000px;margin:24px auto;padding:18px 22px;border:1px solid #d7e2ec;border-radius:14px;background:#fff;color:#203040"><p style="font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:#35617e">Latest article · 19 December 2026 · Study Skills</p><h2 style="font-size:1.35rem;line-height:1.3;margin:0 0 8px">A 20-Minute Study Practice and Error Review for Students</h2><p style="margin:0 0 12px">A short routine for focused practice, classifying errors and choosing one manageable next learning action.</p><a style="font-weight:700;color:#155da0" href="./student-study-practice-error-review-2026-12-19.html">Read the practical guide →</a><p style="margin:10px 0 0;font-size:.9rem;color:#526578">Editorial promise: Practical support for learners, parents and tutors to make learning clearer and more manageable.</p></section>
 <section aria-label="Latest practical article" style="max-width:1000px;margin:24px auto;padding:18px 22px;border:1px solid #d7e2ec;border-radius:14px;background:#fff;color:#203040"><p style="font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:#35617e">Latest article · 20 December 2026 · Study Skills</p><h2 style="font-size:1.35rem;line-height:1.3;margin:0 0 8px">A 15-Minute Weekly Learning Check-In for Students, Parents and Tutors</h2><p style="margin:0 0 12px">Review what a learner can do independently, identify one recurring difficulty and agree on a manageable practice step.</p><a style="font-weight:700;color:#155da0" href="./blog-weekly-learning-check-in-next-step-2026-12-20.html">Read the practical guide →</a><p style="margin:10px 0 0;font-size:.9rem;color:#526578">Editorial promise: Practical support for learners, parents and tutors to make learning clearer and more manageable.</p></section><section aria-label="Latest article 21 December 2026" style="max-width:1000px;margin:24px auto;padding:18px 22px;border:1px solid #d7e2ec;border-radius:14px;background:#fff;color:#203040"><p style="font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:#35617e">Latest article · 21 December 2026 · Study Skills</p><h2 style="font-size:1.35rem;line-height:1.3;margin:0 0 8px">How to Turn Practice Mistakes into a Useful Revision Plan</h2><p style="margin:0 0 12px">A simple error-analysis routine that helps students choose the right next practice instead of repeatedly rereading notes.</p><a style="font-weight:700;color:#155da0" href="./blog-student-revise-mistakes-without-repeating-them-2026-12-21.html">Read the practical guide →</a><p style="margin:10px 0 0;font-size:.9rem;color:#526578">Editorial promise: Practical support for learners, parents and tutors.</p></section><section aria-label="Latest article 22 December 2026" style="max-width:1000px;margin:24px auto;padding:18px 22px;border:1px solid #d7e2ec;border-radius:14px;background:#fff;color:#203040"><p>Latest article · 22 December 2026 · Study Skills</p><h2>Turn Study Mistakes into a Revision Plan That Actually Helps</h2><p>Classify errors, write the reason, practise a corrected example and revisit it later instead of repeatedly rereading the same notes.</p><a href="./blog-student-error-log-revision-plan-2026-12-22.html">Read the practical guide →</a><p>Editorial promise: Practical support for learners, parents and tutors.</p></section><section class="daily-article-highlight" style="max-width:1000px;margin:24px auto;padding:18px;border:1px solid #dbe4ee;border-radius:14px"><p>Study Skills · Latest article · 24 December 2026</p><h2><a href="./blog-student-weekly-revision-retrieval-practice-error-review-2026-12-24.html">A Weekly Revision Routine: Retrieval Practice, Error Review and Short Sessions</a></h2><p>A manageable weekly routine that turns class notes and mistakes into focused practice for students and tutors.</p><a href="./blog-student-weekly-revision-retrieval-practice-error-review-2026-12-24.html">Read the practical guide →</a></section><section aria-label="Latest article" style="max-width:1000px;margin:28px auto;padding:20px 22px;border:1px solid #dce5ef;border-radius:14px;background:#f7fafc;color:#172b4d;font:16px/1.6 system-ui"><p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#52677b">Latest article · 26 December 2026</p><h2 style="margin:0 0 8px;font-size:22px;line-height:1.3"><a style="color:#1459a6" href="blog-student-exam-preparation-practice-paper-review-plan-2026-12-26.html">How to Review a Practice Paper: A Student's Step-by-Step Exam Preparation Plan</a></h2><p style="margin:0 0 10px;color:#52677b">Turn a practice test into focused revision by classifying errors and planning a retest.</p><a style="font-weight:750;color:#1459a6" href="blog-student-exam-preparation-practice-paper-review-plan-2026-12-26.html">Read the article →</a></section><section aria-label="Latest article 27 December 2026" style="max-width:1000px;margin:28px auto;padding:20px 22px;border:1px solid #dce5ef;border-radius:14px;background:#f7fafc;color:#172b4d;font:16px/1.6 system-ui"><p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#52677b">Latest article · 27 December 2026</p><h2 style="margin:0 0 8px;font-size:22px;line-height:1.3"><a style="color:#1459a6" href="blog-student-20-minute-revision-session-plan-2026-12-27.html">A 20-Minute Revision Session Students Can Actually Finish</a></h2><p style="margin:0 0 10px;color:#52677b">A short, repeatable revision routine using recall, targeted practice, error review and one clear next step.</p><a style="font-weight:750;color:#1459a6" href="blog-student-20-minute-revision-session-plan-2026-12-27.html">Read the article →</a></section><section aria-label="Latest article 29 December 2026" style="max-width:1000px;margin:28px auto;padding:20px 22px;border:1px solid #dce5ef;border-radius:14px;background:#f7fafc;color:#172b4d;font:16px/1.6 system-ui"><p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#52677b">Study Skills · Latest article · 29 December 2026</p><h2 style="margin:0 0 8px;font-size:22px;line-height:1.3"><a style="color:#1459a6" href="blog-weekly-learning-review-small-next-step-2026-12-29.html">A 15-Minute Weekly Learning Review for Students, Parents and Tutors</a></h2><p style="margin:0 0 10px;color:#52677b">A short review routine that turns completed work and mistakes into one realistic learning priority for the coming week.</p><p style="margin:0 0 10px;color:#52677b"><strong>Editorial promise:</strong> Practical support for learners, parents and tutors to improve understanding, feedback and learning decisions without unnecessary stress.</p><a style="font-weight:750;color:#1459a6" href="blog-weekly-learning-review-small-next-step-2026-12-29.html">Read the article →</a> · <a href="blogs.html">All articles</a></section><section aria-label="Latest article 29 December 2026" style="max-width:1000px;margin:28px auto;padding:20px;border:1px solid #dce5ef;border-radius:14px;background:#f7fafc;color:#172b4d;font:16px/1.6 system-ui"><p>Study Skills · Latest article · 29 December 2026</p><h2><a href="blog-weekly-learning-review-small-next-step-2026-12-29.html">A 15-Minute Weekly Learning Review for Students, Parents and Tutors</a></h2><p>A short review routine that turns completed work and mistakes into one realistic learning priority for the coming week.</p><p><strong>Editorial promise:</strong> Practical support for learners, parents and tutors to improve understanding, feedback and learning decisions without unnecessary stress.</p><a href="blog-weekly-learning-review-small-next-step-2026-12-29.html">Read the article →</a> · <a href="blogs.html">All articles</a></section><section aria-label="Latest practical guide" style="padding:22px 0;margin:18px auto;max-width:1080px"><div style="border:1px solid #d7e0e8;border-radius:14px;padding:20px;background:#fff"><p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Study Skills · 30 December 2026</p><h2 style="margin:0 0 8px;font-size:22px"><a href="blog-practice-paper-review-mistake-log-week-plan-2026-12-30.html">How to Review a Practice Paper and Turn Mistakes into a Weekly Study Plan</a></h2><p style="margin:0 0 12px">Classify errors, choose targeted practice and measure progress without overloading the learner.</p><a href="blog-practice-paper-review-mistake-log-week-plan-2026-12-30.html" style="font-weight:700">Read the latest guide →</a></div></section><section aria-label="Latest article 31 December 2026" style="max-width:1040px;margin:26px auto;padding:20px;border:1px solid #d9e2ea;border-radius:14px;background:#fff;color:#203040"><p>Study Skills · Latest article · 31 December 2026</p><h2><a href="blog-spaced-retrieval-weekly-study-cycle-student-guide-2026-12-31.html">A Simple Spaced Retrieval Plan: What to Review Today, Tomorrow and Next Week</a></h2><p>A manageable study cycle using recall and targeted practice instead of repeated rereading.</p><a href="blog-spaced-retrieval-weekly-study-cycle-student-guide-2026-12-31.html">Read the latest guide →</a> · <a href="blogs.html">All articles</a></section>
-<!-- New Year 2027 countdown and site-specific greeting -->
-<style>
-#ny27-countdown{position:relative;z-index:10000;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#5b4b9a;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center}
-#ny27-countdown strong{font-weight:850;letter-spacing:.02em}
-#ny27-countdown .ny27-clock{font-variant-numeric:tabular-nums;white-space:nowrap}
-#ny27-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,18,28,.68)}
-#ny27-overlay.ny27-open{display:flex}
-#ny27-card{position:relative;width:min(480px,100%);padding:30px 24px;border-radius:22px;background:#fff;color:#182536;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.28);font-family:system-ui,sans-serif}
-#ny27-card .ny27-kicker{margin:0 0 8px;color:#5b4b9a;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-#ny27-card h2{margin:0 0 10px;font-size:clamp(30px,7vw,42px);line-height:1.1}
-#ny27-card p{margin:0 auto 18px;max-width:390px;line-height:1.65;color:#465365}
-#ny27-card .ny27-tag{font-weight:700;color:#5b4b9a}
-#ny27-close{border:0;border-radius:999px;padding:11px 22px;background:#5b4b9a;color:#fff;font-weight:750;cursor:pointer}
-@media(prefers-reduced-motion:no-preference){#ny27-card{animation:ny27-pop .35s ease-out}@keyframes ny27-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}}
-</style>
-<div id="ny27-countdown" role="status" aria-live="polite">
- <strong>🎉 Happy New Year 2027</strong>
- <span id="ny27-message">New Year countdown</span>
- <span class="ny27-clock" id="ny27-clock">Loading…</span>
-</div>
-<div id="ny27-overlay" role="dialog" aria-modal="true" aria-labelledby="ny27-title">
- <div id="ny27-card">
-  <p class="ny27-kicker">EduMatch wishes you</p>
-  <h2 id="ny27-title">Happy New Year 2027! 🎉</h2>
-  <p class="ny27-tag">A new year of learning, confidence and progress.</p>
-  <p>Wishing every learner, parent and tutor a year of curiosity, steady progress and meaningful achievements.</p>
-  <button id="ny27-close" type="button">Thank you</button>
- </div>
-</div>
-<script>
-(function(){
- const target=Date.parse('2027-01-01T00:00:00+05:30');
- const popupStart=Date.parse('2027-01-01T08:00:00+05:30');
- const popupEnd=Date.parse('2027-01-02T00:00:00+05:30');
- const clock=document.getElementById('ny27-clock'),message=document.getElementById('ny27-message'),overlay=document.getElementById('ny27-overlay'),close=document.getElementById('ny27-close');
- if(!clock||!message||!overlay||!close)return;
- const storageKey='ny27_popup_seen_edumatch_20270101';
- function tick(){
-  const now=Date.now(),diff=target-now;
-  if(diff>0){
-   const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
-   message.textContent='The new year begins in';
-   clock.textContent=d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';
-  }else{message.textContent='Wishing you a bright and successful year!';clock.textContent='2027 is here ✨';}
-  if(now>=popupStart&&now<popupEnd){let seen=false;try{seen=localStorage.getItem(storageKey)==='1'}catch(e){}if(!seen)overlay.classList.add('ny27-open');}
- }
- function dismiss(){overlay.classList.remove('ny27-open');try{localStorage.setItem(storageKey,'1')}catch(e){}}
- close.addEventListener('click',dismiss);
- overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('ny27-open'))dismiss()});
- tick();setInterval(tick,1000);
-})();
-</script>
-
 </body></html>
