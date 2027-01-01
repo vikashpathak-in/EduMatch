@@ -1,0 +1,17 @@
+{
+  "id":"./",
+  "name":"EduMatch",
+  "short_name":"EduMatch",
+  "description":"Find tutors for home and online learning.",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"portrait",
+  "background_color":"#faf7f2",
+  "theme_color":"#2d6a4f",
+  "categories":["education","learning"],
+  "icons":[
+    {"src":"./icons/edumatch-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},
+    {"src":"./icons/edumatch-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"maskable"}
+  ]
+}
