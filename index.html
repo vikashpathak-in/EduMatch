@@ -620,6 +620,57 @@
       body{padding-bottom:82px;}
     }
     @media(min-width:901px){.mobile-dock{display:none!important;}}
+
+/* EduMatch booking-style premium navy and gold layout */
+:root{--edu-navy:#101F3B;--edu-navy2:#172B4D;--edu-gold:#D6AD55;--edu-cream:#F7F4ED}
+body{padding-left:226px!important;background:var(--edu-cream)!important}
+#topnav{position:fixed;inset:0 auto 0 0;width:226px;height:100vh;z-index:500;background:linear-gradient(180deg,var(--edu-navy),var(--edu-navy2));border-right:1px solid #d6ad5538;box-shadow:8px 0 28px #08142820;padding:18px 13px;display:flex;flex-direction:column;gap:20px;overflow-y:auto}
+.edu-side-brand{font-family:'Fraunces',serif;font-size:25px;font-weight:800;color:#fff;padding:8px 8px 17px;border-bottom:1px solid #ffffff20;cursor:pointer}
+.edu-side-brand span{color:var(--edu-gold)}
+.edu-side-links{display:flex;flex-direction:column;gap:5px}
+.edu-side-links a,.edu-side-links button{display:block;text-decoration:none;text-align:left;border:0;border-radius:9px;background:transparent;color:#f4f5f8;padding:10px 11px;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.edu-side-links a:hover{background:#d6ad5525;color:#f3d38c}
+.edu-side-links button{background:#d6ad55;color:#14213b;text-align:center;margin-top:5px;font-weight:800}
+.edu-side-foot{margin-top:auto;color:#c5cedb;font-size:10px;padding:10px}
+.edu-booking-hero{margin:0;background:linear-gradient(118deg,#101F3B 0%,#1b385d 58%,#8b7041 100%);padding:34px 24px 18px;color:#fff;min-height:0}
+.edu-booking-inner{max-width:1100px;margin:auto;text-align:center}
+.edu-kicker{display:inline-block;color:#f3d38c;background:#d6ad5520;border:1px solid #d6ad5540;border-radius:30px;padding:6px 12px;font-size:9px;font-weight:900;letter-spacing:.12em}
+.edu-booking-hero h1{font:800 clamp(27px,3.2vw,43px)/1.08 'Fraunces',serif;margin:12px 0 7px}
+.edu-booking-hero h1 span{color:#e6c477}
+.edu-subtitle{font-size:12px;color:#e0e6ef;margin:0 0 16px}
+.edu-search-card{background:#fff;color:#18243a;text-align:left;max-width:1000px;margin:auto;border-radius:15px;padding:13px 15px 9px;box-shadow:0 14px 34px #07172c55}
+.edu-search-tabs{display:flex;justify-content:space-between;border-bottom:1px solid #e9e5dc;padding:0 2px 9px;margin-bottom:10px;color:#172b4d;font-size:11px;font-weight:850}
+.edu-search-tabs span:last-child{color:#718096;font-weight:600}
+.edu-search-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:9px;align-items:end}
+.edu-search-grid label{display:grid;gap:5px;font-size:10px;font-weight:800;color:#596579}
+.edu-search-grid input,.edu-search-grid select{width:100%;height:37px;border:1px solid #d9dfe7;border-radius:8px;padding:0 10px;background:#fff;color:#18243a;font:12px 'DM Sans',sans-serif;min-width:0}
+.edu-search-grid button{height:37px;padding:0 17px;border:0;border-radius:8px;background:linear-gradient(135deg,#d9b45d,#b9872b);color:#14213b;font-weight:900;cursor:pointer}
+.edu-search-note{font-size:9px;color:#7b8492;margin:7px 2px 0}
+.edu-insight{display:flex;align-items:center;gap:12px;text-align:left;max-width:1000px;margin:10px auto 0;background:#ffffff17;border:1px solid #ffffff2b;border-radius:9px;padding:8px 12px;font-size:10px}
+.edu-insight strong{color:#f2d18a;white-space:nowrap;font-size:9px;letter-spacing:.06em}
+.edu-insight span{flex:1}.edu-insight small{white-space:nowrap;color:#d8dce4}
+.edu-quick-links{display:flex;justify-content:center;gap:20px;margin:12px auto 0}
+.edu-quick-links a{font-size:10px;color:#f3d38c;text-decoration:none;font-weight:750}
+#announcement-bar{left:226px!important;top:0!important}
+@media(max-width:760px){
+ body{padding-left:0!important;padding-bottom:60px}
+ #topnav{position:sticky;inset:auto;width:100%;height:auto;padding:8px 13px;display:block;overflow:visible}
+ .edu-side-brand{font-size:21px;padding:3px 0;border:0}
+ .edu-side-links,.edu-side-foot{display:none}
+ .edu-booking-hero{padding:16px 10px 12px}
+ .edu-booking-hero h1{font-size:27px}
+ .edu-subtitle{font-size:10px;margin-bottom:10px}
+ .edu-search-card{padding:9px}
+ .edu-search-grid{grid-template-columns:1fr 1fr;gap:7px}
+ .edu-search-grid label{font-size:9px}
+ .edu-search-grid input,.edu-search-grid select{height:34px;font-size:10px}
+ .edu-search-grid button{height:34px;font-size:10px;padding:0 7px}
+ .edu-insight{font-size:9px;gap:6px;padding:7px}
+ .edu-insight small{display:none}
+ .edu-quick-links{gap:12px;flex-wrap:wrap}
+ #announcement-bar{left:0!important;top:42px!important}
+}
+
 </style>
 <link rel="canonical" href="https://vikashpathak-in.github.io/EduMatch/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -767,20 +818,13 @@
 
 <!-- NAV -->
 
-<nav>
-  <div class="nav-logo">Edu<span>Match</span></div>
-  <ul class="nav-links">
-    <li><a href="#how">How It Works</a></li>
-    <li><a href="#tutors">Tutors</a></li>
-    <li><a href="#students">Students</a></li>
-    <li><a href="#subjects">Subjects</a></li>
-    <li><a href="#pricing">Plans</a></li>
-    <li><a href="#" onclick="openModal('tutor');return false;">Join as Tutor</a></li>
-  </ul>
-  <div class="nav-cta">
-    <a href="tel:8539979271" class="btn-ghost">📞 8539979271</a>
-    <button class="btn-solid" onclick="openModal('student')">Find a Tutor</button>
-  </div>
+<nav id="topnav">
+ <div class="edu-side-brand" onclick="location.href='./'">✦ Edu<span>Match</span></div>
+ <div class="edu-side-links">
+  <a href="#find-tutor">⌕ Find a Tutor</a><a href="#tutors">♙ Browse Tutors</a><a href="#subjects">▦ Subjects</a><a href="#how">◎ How It Works</a><a href="#students">♧ For Students</a><a href="#pricing">◇ Plans</a><a href="blogs.html">✎ Learning Guides</a>
+  <button onclick="openModal('tutor')">＋ Join as Tutor</button><button onclick="openModal('student')">Find a Tutor →</button>
+ </div>
+ <div class="edu-side-foot">Personalised learning starts here.</div>
 </nav>
 
 <div class="mobile-dock" aria-label="Quick navigation">
@@ -796,7 +840,26 @@
     <span style="font-size:1.1rem;" id="ann-icon">📢</span>
     <span id="ann-text">Announcement text here</span>
   </div>
-  <button onclick="document.getElementById('announcement-bar').style.display='none'" style="background:rgba(255,255,255,.15);border:none;color:#fff;padding:4px 12px;border-radius:100px;cursor:pointer;font-size:.78rem;white-space:nowrap;">Dismiss ✕</button>
+
+<section id="find-tutor" class="edu-booking-hero">
+ <div class="edu-booking-inner">
+  <div class="edu-kicker">✦ LEARN BETTER WITH THE RIGHT GUIDANCE</div>
+  <h1>Find the right tutor.<br><span>Reach your next goal.</span></h1>
+  <p class="edu-subtitle">Discover trusted learning support for school, college, competitive exams and new skills.</p>
+  <div class="edu-search-card">
+   <div class="edu-search-tabs"><span>♙ Find a tutor</span><span>Online &amp; Home Tuition</span></div>
+   <div class="edu-search-grid">
+    <label>Subject or skill<input id="edu-home-subject" placeholder="e.g. Mathematics, English"></label>
+    <label>Class / Level<select id="edu-home-level"><option value="">Select class or level</option><option>Primary (1–5)</option><option>Middle (6–8)</option><option>Secondary (9–10)</option><option>Senior Secondary (11–12)</option><option>College</option><option>Competitive Exams</option><option>Professional Skills</option></select></label>
+    <label>Learning mode<select id="edu-home-mode"><option value="">Any mode</option><option>Online</option><option>Home Tuition</option></select></label>
+    <button type="button" onclick="openModal('student')">Find tutors →</button>
+   </div>
+   <p class="edu-search-note">Tell us what you need and submit an enquiry to connect with suitable tutors.</p>
+  </div>
+  <div class="edu-insight"><strong>✦ LEARNING INSIGHT</strong><span id="edu-insight-text">Short, regular practice helps learners notice progress and identify what needs more attention.</span><small id="edu-insight-count">01 / 05</small></div>
+  <div class="edu-quick-links"><a href="#tutors">Explore tutors</a><a href="#subjects">Browse subjects</a><a href="#" onclick="openModal('tutor');return false;">Teach with EduMatch</a></div>
+ </div>
+</section>  <button onclick="document.getElementById('announcement-bar').style.display='none'" style="background:rgba(255,255,255,.15);border:none;color:#fff;padding:4px 12px;border-radius:100px;cursor:pointer;font-size:.78rem;white-space:nowrap;">Dismiss ✕</button>
 </div>
 
 <!-- HERO -->
@@ -848,4 +911,12 @@
  });
 })();
 </script>
+<script>
+(function(){
+ const tips=['Short, regular practice helps learners notice progress and identify what needs more attention.','Ask a tutor how they check understanding, not only how they explain a topic.','A clear learning goal makes it easier to choose the right tutor and measure progress.','Try a short first session to discuss learning needs, expectations and teaching style.','For online or home tuition, agree on schedule, learning materials and feedback in advance.'];
+ let i=0;const el=document.getElementById('edu-insight-text'),n=document.getElementById('edu-insight-count');if(!el)return;
+ setInterval(()=>{i=(i+1)%tips.length;el.textContent=tips[i];n.textContent=String(i+1).padStart(2,'0')+' / 05';},5500);
+})();
+</script>
+
 </body></html>
