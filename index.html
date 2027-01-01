@@ -51,6 +51,55 @@
       window._dbReady = false;
     }
 
+    // Render live tutor records from Firebase without changing stored data.
+    window._renderTutors = (records) => {
+      const grid = document.getElementById('edu-live-tutor-grid');
+      const count = document.getElementById('edu-live-tutor-count');
+      const empty = document.getElementById('edu-live-tutor-empty');
+      if (!grid) return;
+      const list = Array.isArray(records) ? records : [];
+      grid.replaceChildren();
+      if (count) count.textContent = String(list.length);
+      if (empty) empty.hidden = list.length > 0;
+      const pick = (obj, keys) => {
+        for (const key of keys) {
+          const value = obj && obj[key];
+          if (typeof value === 'string' || typeof value === 'number') {
+            const clean = String(value).trim();
+            if (clean) return clean;
+          }
+          if (Array.isArray(value) && value.length) return value.map(v => typeof v === 'string' ? v : '').filter(Boolean).join(', ');
+        }
+        return '';
+      };
+      list.forEach((tutor) => {
+        const card = document.createElement('article');
+        card.className = 't-card';
+        const name = pick(tutor, ['name','fullName','full_name','tutorName','teacherName']) || 'Tutor';
+        const subject = pick(tutor, ['subject','subjects','expertise','specialization','specialisation','teachingSubjects']);
+        const qualification = pick(tutor, ['qualification','education','degree']);
+        const experience = pick(tutor, ['experience','teachingExperience','yearsExperience']);
+        const location = pick(tutor, ['location','city','area','address']);
+        const mode = pick(tutor, ['mode','teachingMode','learningMode','tuitionMode']);
+        const bio = pick(tutor, ['bio','about','description','profile']);
+        const heading = document.createElement('h3');
+        heading.className = 't-name';
+        heading.textContent = name;
+        card.appendChild(heading);
+        if (subject) { const p=document.createElement('p'); p.className='req-detail'; p.textContent='Subjects: '+subject; card.appendChild(p); }
+        if (qualification) { const p=document.createElement('p'); p.className='req-detail'; p.textContent='Qualification: '+qualification; card.appendChild(p); }
+        if (experience) { const p=document.createElement('p'); p.className='req-detail'; p.textContent='Experience: '+experience; card.appendChild(p); }
+        if (location) { const p=document.createElement('p'); p.className='req-detail'; p.textContent='Location: '+location; card.appendChild(p); }
+        if (mode) { const p=document.createElement('p'); p.className='req-detail'; p.textContent='Mode: '+mode; card.appendChild(p); }
+        if (bio) { const p=document.createElement('p'); p.className='req-detail'; p.textContent=bio; card.appendChild(p); }
+        const button=document.createElement('button');
+        button.type='button'; button.className='btn-connect'; button.textContent='Enquire about this tutor';
+        button.addEventListener('click', () => { if (typeof window.openModal === 'function') window.openModal('student'); });
+        card.appendChild(button);
+        grid.appendChild(card);
+      });
+    };
+
     if (window._dbReady) {
       onValue(ref(db, 'tutors'),   s => window._renderTutors(objToArr(s.val())));
       onValue(ref(db, 'students'), s => window._renderStudents(objToArr(s.val())));
@@ -872,6 +921,15 @@ body>section[aria-label^="Latest article"]{display:none!important}
   <div class="edu-insight"><strong>✦ LEARNING INSIGHT</strong><span id="edu-insight-text">Short, regular practice helps learners notice progress and identify what needs more attention.</span><small id="edu-insight-count">01 / 05</small></div>
   <div class="edu-quick-links"><a href="#tutors">Explore tutors</a><a href="#subjects">Browse subjects</a><a href="#" onclick="openModal('tutor');return false;">Teach with EduMatch</a></div>
  </div>
+</section>
+
+<section id="tutors" class="section" style="padding:34px clamp(16px,4vw,48px);max-width:1200px;margin:0 auto;">
+ <div class="tutors-header">
+  <div><div class="section-label">EDUMATCH TUTOR DIRECTORY</div><h2 class="section-title">Meet our tutors</h2><p class="req-detail">Profiles are loaded directly from the connected EduMatch database.</p></div>
+  <div class="req-badge"><span id="edu-live-tutor-count">0</span> registered tutors</div>
+ </div>
+ <div id="edu-live-tutor-grid" class="tutors-grid"></div>
+ <div id="edu-live-tutor-empty" class="empty-box"><div class="ei">♙</div><h3>No tutor profiles are available right now</h3><p>When tutor profiles are available in the connected database, they will appear here automatically.</p></div>
 </section>
 
 <!-- HERO -->
