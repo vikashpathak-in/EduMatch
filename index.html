@@ -671,6 +671,16 @@ body{padding-left:226px!important;background:var(--edu-cream)!important}
  #announcement-bar{left:0!important;top:42px!important}
 }
 
+
+/* Keep editorial articles in the Learning Guides destination, not on the homepage */
+body>section[aria-label="Featured article"],
+body>section[aria-label="Browse the knowledge centre"],
+body>section[aria-label="Today's update"],
+body>section[aria-label="Editorial promise and latest article"],
+body>section[aria-label="Latest practical guide"],
+body>section[aria-label="Latest practical article"],
+body>section[aria-label^="Latest article"]{display:none!important}
+
 </style>
 <link rel="canonical" href="https://vikashpathak-in.github.io/EduMatch/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -841,6 +851,9 @@ body{padding-left:226px!important;background:var(--edu-cream)!important}
     <span id="ann-text">Announcement text here</span>
   </div>
 
+  <button onclick="document.getElementById('announcement-bar').style.display='none'" style="background:rgba(255,255,255,.15);border:none;color:#fff;padding:4px 12px;border-radius:100px;cursor:pointer;font-size:.78rem;white-space:nowrap;">Dismiss ✕</button>
+</div>
+
 <section id="find-tutor" class="edu-booking-hero">
  <div class="edu-booking-inner">
   <div class="edu-kicker">✦ LEARN BETTER WITH THE RIGHT GUIDANCE</div>
@@ -859,8 +872,7 @@ body{padding-left:226px!important;background:var(--edu-cream)!important}
   <div class="edu-insight"><strong>✦ LEARNING INSIGHT</strong><span id="edu-insight-text">Short, regular practice helps learners notice progress and identify what needs more attention.</span><small id="edu-insight-count">01 / 05</small></div>
   <div class="edu-quick-links"><a href="#tutors">Explore tutors</a><a href="#subjects">Browse subjects</a><a href="#" onclick="openModal('tutor');return false;">Teach with EduMatch</a></div>
  </div>
-</section>  <button onclick="document.getElementById('announcement-bar').style.display='none'" style="background:rgba(255,255,255,.15);border:none;color:#fff;padding:4px 12px;border-radius:100px;cursor:pointer;font-size:.78rem;white-space:nowrap;">Dismiss ✕</button>
-</div>
+</section>
 
 <!-- HERO -->
 <section aria-label="Featured article" style="max-width:980px;margin:18px auto 28px;padding:0 18px;font-family:system-ui,-apple-system,Segoe UI,sans-serif"><div style="background:#eef6fb;border:1px solid #cbdde9;border-radius:14px;padding:18px 20px"><div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#27618f;margin-bottom:5px">New guide · 14 December 2026</div><h2 style="font-size:20px;line-height:1.3;margin:0 0 7px;color:#163a59">A 15-Minute Weekly Learning Review for Students, Parents and Tutors</h2><p style="margin:0 0 12px;color:#536b80;font-size:14px">Identify what a learner understands, where support is needed and what to practise next.</p><a href="blog-weekly-learning-review-parents-tutors-2026-12-14.html" style="display:inline-block;background:#174f7a;color:#fff;text-decoration:none;font-weight:750;padding:10px 15px;border-radius:9px">Read the guide →</a><p style="margin:12px 0 0;color:#536b80;font-size:13px">Practical support for learners, parents and tutors making better learning decisions.</p></div></section>
