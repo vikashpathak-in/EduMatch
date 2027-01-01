@@ -989,6 +989,7 @@ body>section[aria-label^="Latest article"]{display:none!important}
     const home=document.getElementById('find-tutor');
     if(!tutors||!home)return;
     const isTutors=view==='tutors';
+    document.body.classList.toggle('edu-tutors-open',isTutors);
     tutors.style.display=isTutors?'block':'none';
     home.style.display=isTutors?'none':'';
     document.querySelectorAll('[data-edu-view]').forEach(a=>a.classList.toggle('edu-nav-active',a.dataset.eduView===view));
@@ -1024,12 +1025,14 @@ body>section[aria-label^="Latest article"]{display:none!important}
     overlay.querySelector('h2').textContent='Enquire about '+(tutor.name||'this tutor');
     overlay.classList.add('open');form.elements.name.focus();
   };
+  window.openModal=function(kind){window.openTutorEnquiry({name:kind==='tutor'?'Join as a tutor':'EduMatch'});};
   document.querySelectorAll('[data-open-enquiry]').forEach(b=>b.addEventListener('click',()=>window.openTutorEnquiry({name:'EduMatch'})));
   if(location.hash==='#tutors')showView('tutors');
 })();
 </script>
 <style id="edumatch-enquiry-styles">
 .edu-tutors-view{min-height:100vh;background:var(--edu-cream,#f7f4ed)}
+body.edu-tutors-open>section:not(#tutors){display:none!important}
 .tutor-short-bio{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;max-height:3em;color:#667085}
 .t-card .req-detail{margin:7px 0;font-size:.84rem}
 .t-card .btn-connect{margin-top:14px;cursor:pointer;position:relative;z-index:2;pointer-events:auto}
