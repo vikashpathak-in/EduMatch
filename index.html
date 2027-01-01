@@ -91,10 +91,10 @@
         if (experience) { const p=document.createElement('p'); p.className='req-detail'; p.textContent='Experience: '+experience; card.appendChild(p); }
         if (location) { const p=document.createElement('p'); p.className='req-detail'; p.textContent='Location: '+location; card.appendChild(p); }
         if (mode) { const p=document.createElement('p'); p.className='req-detail'; p.textContent='Mode: '+mode; card.appendChild(p); }
-        if (bio) { const p=document.createElement('p'); p.className='req-detail'; p.textContent=bio; card.appendChild(p); }
+        if (bio) { const p=document.createElement('p'); p.className='req-detail tutor-short-bio'; p.textContent=bio; card.appendChild(p); }
         const button=document.createElement('button');
         button.type='button'; button.className='btn-connect'; button.textContent='Enquire about this tutor';
-        button.addEventListener('click', () => { if (typeof window.openModal === 'function') window.openModal('student'); });
+        button.addEventListener('click', () => window.openTutorEnquiry({name,subject,location}));
         card.appendChild(button);
         grid.appendChild(card);
       });
@@ -880,17 +880,20 @@ body>section[aria-label^="Latest article"]{display:none!important}
 <nav id="topnav">
  <div class="edu-side-brand" onclick="location.href='./'">✦ Edu<span>Match</span></div>
  <div class="edu-side-links">
-  <a href="#find-tutor">⌕ Find a Tutor</a><a href="#tutors">♙ Browse Tutors</a><a href="#subjects">▦ Subjects</a><a href="#how">◎ How It Works</a><a href="#students">♧ For Students</a><a href="#pricing">◇ Plans</a><a href="blogs.html">✎ Learning Guides</a>
-  <button onclick="openModal('tutor')">＋ Join as Tutor</button><button onclick="openModal('student')">Find a Tutor →</button>
+  <a href="#find-tutor" data-edu-view="home">⌂ Home / Find a Tutor</a>
+  <a href="#tutors" data-edu-view="tutors">♙ Meet Tutors</a>
+  <a href="blogs.html">✎ Learning Guides</a>
+  <button type="button" data-open-enquiry="tutor">＋ Join as Tutor</button>
+  <button type="button" data-open-enquiry="student">Find a Tutor →</button>
  </div>
  <div class="edu-side-foot">Personalised learning starts here.</div>
 </nav>
 
 <div class="mobile-dock" aria-label="Quick navigation">
-  <a href="#search"><span>⌕</span>Search</a>
-  <a href="#tutors"><span>♧</span>Tutors</a>
-  <a href="#subjects"><span>▦</span>Subjects</a>
-  <button type="button" onclick="openModal('student')"><span>＋</span>Need a tutor</button>
+  <a href="#find-tutor" data-edu-view="home"><span>⌕</span>Home</a>
+  <a href="#tutors" data-edu-view="tutors"><span>♧</span>Meet Tutors</a>
+  <a href="blogs.html"><span>▦</span>Guides</a>
+  <button type="button" data-open-enquiry="student"><span>＋</span>Need a tutor</button>
 </div>
 
 <!-- ANNOUNCEMENT BANNER (controlled by Firebase) -->
@@ -923,9 +926,9 @@ body>section[aria-label^="Latest article"]{display:none!important}
  </div>
 </section>
 
-<section id="tutors" class="section" style="padding:34px clamp(16px,4vw,48px);max-width:1200px;margin:0 auto;">
+<section id="tutors" class="section edu-tutors-view" style="display:none;padding:34px clamp(16px,4vw,48px);max-width:1200px;margin:0 auto;">
  <div class="tutors-header">
-  <div><div class="section-label">EDUMATCH TUTOR DIRECTORY</div><h2 class="section-title">Meet our tutors</h2><p class="req-detail">Profiles are loaded directly from the connected EduMatch database.</p></div>
+  <div><div class="section-label">EDUMATCH TUTOR DIRECTORY</div><h2 class="section-title">Meet our tutors</h2><p class="req-detail">Explore tutor profiles and send an enquiry to discuss your learning needs.</p></div>
   <div class="req-badge"><span id="edu-live-tutor-count">0</span> registered tutors</div>
  </div>
  <div id="edu-live-tutor-grid" class="tutors-grid"></div>
@@ -977,5 +980,72 @@ body>section[aria-label^="Latest article"]{display:none!important}
  setInterval(()=>{i=(i+1)%tips.length;el.textContent=tips[i];n.textContent=String(i+1).padStart(2,'0')+' / 05';},5500);
 })();
 </script>
+
+
+<script id="edumatch-navigation-and-enquiry">
+(function(){
+  function showView(view){
+    const tutors=document.getElementById('tutors');
+    const home=document.getElementById('find-tutor');
+    if(!tutors||!home)return;
+    const isTutors=view==='tutors';
+    tutors.style.display=isTutors?'block':'none';
+    home.style.display=isTutors?'none':'';
+    document.querySelectorAll('[data-edu-view]').forEach(a=>a.classList.toggle('edu-nav-active',a.dataset.eduView===view));
+    window.scrollTo({top:0,behavior:'smooth'});
+    history.replaceState(null,'',isTutors?'#tutors':'#find-tutor');
+  }
+  document.querySelectorAll('[data-edu-view]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showView(a.dataset.eduView);}));
+  window.openTutorEnquiry=function(tutor){
+    let overlay=document.getElementById('edu-enquiry-overlay');
+    if(!overlay){
+      overlay=document.createElement('div');overlay.id='edu-enquiry-overlay';overlay.className='edu-enquiry-overlay';
+      overlay.innerHTML='<div class="edu-enquiry-box" role="dialog" aria-modal="true" aria-labelledby="edu-enquiry-title"><button type="button" class="edu-enquiry-close" aria-label="Close">×</button><h2 id="edu-enquiry-title">Enquire about a tutor</h2><p class="edu-enquiry-sub">Share your contact details. EduMatch will record your enquiry.</p><form id="edu-enquiry-form"><label>Your name<input name="name" required autocomplete="name"></label><label>Phone number<input name="phone" required inputmode="tel" autocomplete="tel"></label><label>Email (optional)<input name="email" type="email" autocomplete="email"></label><label>Learning requirement<textarea name="message" rows="3" required></textarea></label><button class="edu-enquiry-submit" type="submit">Submit enquiry</button><p class="edu-enquiry-status" aria-live="polite"></p></form></div>';
+      document.body.appendChild(overlay);
+      overlay.querySelector('.edu-enquiry-close').addEventListener('click',()=>overlay.classList.remove('open'));
+      overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('open')});
+      overlay.querySelector('form').addEventListener('submit',async e=>{
+        e.preventDefault();const form=e.currentTarget;const data=Object.fromEntries(new FormData(form).entries());
+        const submit=form.querySelector('button[type="submit"]');const status=form.querySelector('.edu-enquiry-status');
+        data.type='student';data.source='Tutor enquiry';data.tutor=overlay.dataset.tutor||'';
+        submit.disabled=true;status.textContent='Submitting…';
+        try{
+          if(typeof window._submitStudent==='function') await window._submitStudent(data);
+          else throw new Error('Enquiry service is not ready. Please try again shortly.');
+          status.textContent='Your enquiry has been submitted.';form.reset();
+          setTimeout(()=>overlay.classList.remove('open'),1600);
+        }catch(err){status.textContent=err.message||'Unable to submit. Please try again.';}
+        finally{submit.disabled=false;}
+      });
+    }
+    const form=overlay.querySelector('form');
+    overlay.dataset.tutor=tutor.name||'';
+    form.elements.message.value='I would like to enquire about '+(tutor.name||'this tutor')+(tutor.subject?' for '+tutor.subject:'')+(tutor.location?' in '+tutor.location:'')+'. Please contact me.';
+    overlay.querySelector('h2').textContent='Enquire about '+(tutor.name||'this tutor');
+    overlay.classList.add('open');form.elements.name.focus();
+  };
+  document.querySelectorAll('[data-open-enquiry]').forEach(b=>b.addEventListener('click',()=>window.openTutorEnquiry({name:'EduMatch'})));
+  if(location.hash==='#tutors')showView('tutors');
+})();
+</script>
+<style id="edumatch-enquiry-styles">
+.edu-tutors-view{min-height:100vh;background:var(--edu-cream,#f7f4ed)}
+.tutor-short-bio{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;max-height:3em;color:#667085}
+.t-card .req-detail{margin:7px 0;font-size:.84rem}
+.t-card .btn-connect{margin-top:14px;cursor:pointer;position:relative;z-index:2;pointer-events:auto}
+.edu-nav-active{background:#d6ad5525!important;color:#f3d38c!important}
+.edu-enquiry-overlay{position:fixed;inset:0;z-index:1200;background:#071326b8;display:none;align-items:center;justify-content:center;padding:18px}
+.edu-enquiry-overlay.open{display:flex}
+.edu-enquiry-box{width:min(100%,480px);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:25px;position:relative;color:#172b4d;box-shadow:0 20px 70px #0004}
+.edu-enquiry-box h2{font-size:1.45rem;margin:0 35px 6px 0}
+.edu-enquiry-sub{font-size:.9rem;color:#667085;margin-bottom:18px}
+.edu-enquiry-close{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:28px;cursor:pointer;color:#526174}
+.edu-enquiry-box label{display:block;font-size:.8rem;font-weight:700;margin:12px 0;color:#344054}
+.edu-enquiry-box input,.edu-enquiry-box textarea{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #d0d5dd;border-radius:9px;font:inherit;color:#172b4d}
+.edu-enquiry-submit{width:100%;margin-top:14px;padding:12px;border:0;border-radius:9px;background:#172b4d;color:#fff;font-weight:800;cursor:pointer}
+.edu-enquiry-submit:disabled{opacity:.6;cursor:wait}
+.edu-enquiry-status{margin-top:10px;font-size:.88rem;color:#176b45}
+@media(max-width:900px){.edu-enquiry-box{padding:22px 17px}}
+</style>
 
 </body></html>
