@@ -935,6 +935,21 @@ body>section[aria-label^="Latest article"]{display:none!important}
  <div id="edu-live-tutor-empty" class="empty-box"><div class="ei">♙</div><h3>No tutor profiles are available right now</h3><p>When tutor profiles are available in the connected database, they will appear here automatically.</p></div>
 </section>
 
+<!-- EduMatch self-promotion panels -->
+<section class="edu-promo-strip" aria-label="Explore EduMatch">
+ <article class="edu-promo-card edu-promo-primary">
+  <span class="edu-promo-tag">FOR STUDENTS &amp; PARENTS</span>
+  <h2>Find learning support that fits your goals.</h2>
+  <p>Explore tutor profiles and enquire about online or home tuition.</p>
+  <a href="#tutors" data-edu-view="tutors">Explore tutors <span aria-hidden="true">→</span></a>
+ </article>
+ <article class="edu-promo-card edu-promo-guides">
+  <span class="edu-promo-tag">EDUMATCH LEARNING GUIDES</span>
+  <h2>Make every study session count.</h2>
+  <p>Read practical learning ideas, study routines and revision guidance.</p>
+  <a href="blogs.html">Explore learning guides <span aria-hidden="true">→</span></a>
+ </article>
+</section>
 <!-- Learning articles are available from the Learning Guides page, not the homepage. -->
 <script id="edumatch-pwa-update-prompt">
 (function(){
@@ -1036,6 +1051,20 @@ body.edu-tutors-open>section:not(#tutors){display:none!important}
 .edu-enquiry-submit:disabled{opacity:.6;cursor:wait}
 .edu-enquiry-status{margin-top:10px;font-size:.88rem;color:#176b45}
 @media(max-width:900px){.edu-enquiry-box{padding:22px 17px}}
+</style>
+
+<style id="edumatch-self-promotion">
+.edu-promo-strip{max-width:1100px;margin:26px auto 38px;padding:0 22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.edu-promo-card{min-height:190px;border-radius:17px;padding:23px 24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-shadow:0 8px 24px #10213b10}
+.edu-promo-primary{background:linear-gradient(125deg,#101f3b,#24466d);color:#fff}
+.edu-promo-guides{background:linear-gradient(125deg,#f0e5c9,#fffaf0);color:#172b4d;border:1px solid #e2d4b4}
+.edu-promo-tag{font-size:10px;font-weight:900;letter-spacing:.13em;margin-bottom:9px;color:#e7c77e}
+.edu-promo-guides .edu-promo-tag{color:#876522}
+.edu-promo-card h2{font:700 clamp(19px,2vw,24px)/1.2 'Fraunces',serif;max-width:420px;margin:0 0 7px}
+.edu-promo-card p{font-size:12px;line-height:1.55;max-width:430px;margin:0 0 13px;opacity:.84}
+.edu-promo-card a{display:inline-flex;gap:8px;align-items:center;padding:9px 14px;border-radius:8px;background:#d6ad55;color:#14213b;text-decoration:none;font-size:12px;font-weight:850}
+.edu-promo-guides a{background:#172b4d;color:#fff}
+@media(max-width:650px){.edu-promo-strip{grid-template-columns:1fr;padding:0 14px;margin:18px auto 28px}.edu-promo-card{min-height:165px;padding:20px}}
 </style>
 
 </body></html>
